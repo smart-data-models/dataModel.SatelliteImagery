@@ -7,7 +7,7 @@ Version: 0.0.1
 This entity contains a harmonised description of a generic EOAnalysis made for the Satellite Imagerry domain. This entity is primarily associated with the process of analysis of Earth Observation applications.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.SatelliteImagery/EOAnalysis/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.SatelliteImagery/EOAnalysis/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.SatelliteImagery/blob/master/EOAnalysis/doc/spec.md)
 
