@@ -1,52 +1,127 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    EOGeoDataLayer: 
-      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOGeoDataLayer/model.yaml#/EOGeoDataLayer"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOGeoDataLayer/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic EOGeoDataLayer made for the Satellite Imagerry domain. This entity is primarily associated with the output data layers related to Earth Observation Analysis applications.
   title: EOGeoDataLayer
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - EOGeoDataLayer
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOGeoDataLayer/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOGeoDataLayer/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic EOGeoDataLayer made for the Satellite Imagerry domain. This entity is primarily associated with the output data layers related to Earth Observation Analysis applications.
+  version: 0.0.1
+externalDocs:
+  description: EOGeoDataLayer data model
+  url: https://github.com/smart-data-models/dataModel.SatelliteImagery/tree/master/EOGeoDataLayer
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEOGeoDataLayerEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - EOGeoDataLayer
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/EOGeoDataLayer'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOGeoDataLayer/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EOGeoDataLayer:1
+                    type: EOGeoDataLayer
+                    contentInformation:
+                    - layer_name: band1
+                      layer_categorization: categorical
+                      values_explanation:
+                      - 1:oil
+                      - 0:water
+                    geoMetadata: /data/www/metadata_oil.xml
+                    isOutputOf: EOAnalysis:02
+                    localServerPath: /data/www/oil_map.tif
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 23.48993
+                          - 42.415
+                        - - 23.66274
+                          - 42.415
+                        - - 23.66274
+                          - 42.53524
+                        - - 23.48993
+                          - 42.53524
+                        - - 23.48993
+                          - 42.415
+                    storageFormat: GeoTIFF
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOGeoDataLayer/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EOGeoDataLayer:1
+                    type: EOGeoDataLayer
+                    contentInformation:
+                      type: Property
+                      value:
+                      - layer_name: band1
+                        layer_categorization: categorical
+                        values_explanation:
+                        - 1:inundated
+                        - 0:non inundated
+                    createdAt: '2020-03-13T15:42:00Z'
+                    geoMetadata:
+                      type: Property
+                      value: /data/www/metadata.xml
+                    isOutputOf:
+                      type: Relationship
+                      object: urn:ngsi-ld:EOAnalysis:02
+                    localServerPath:
+                      type: Property
+                      value: /data/www/water_mask.tif
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 23.6627
+                            - 41.88768
+                          - - 25.85598
+                            - 43.38622
+                          - - 23.4899
+                            - 43.78691
+                          - - 22.35609
+                            - 42.28869
+                          - - 23.6627
+                            - 41.88769
+                    modifiedAt: '2020-03-13T15:45:00Z'
+                    storageFormat:
+                      type: Property
+                      value: GeoTIFF
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+components:
+  schemas:
+    EOGeoDataLayer:
+      $ref: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOGeoDataLayer/model.yaml#/EOGeoDataLayer

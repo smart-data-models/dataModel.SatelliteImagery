@@ -1,52 +1,154 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    EOProduct: 
-      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOProduct/model.yaml#/EOProduct"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOProduct/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic EOProduct made for the Satellite Imagerry domain. This entity is primarily associated with the satellite products related to Earth Observation Analysis applications.
   title: EOProduct
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - EOProduct
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOProduct/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOProduct/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic EOProduct made for the Satellite Imagerry domain. This entity is primarily associated with the satellite products related to Earth Observation Analysis applications.
+  version: 0.0.1
+externalDocs:
+  description: EOProduct data model
+  url: https://github.com/smart-data-models/dataModel.SatelliteImagery/tree/master/EOProduct
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEOProductEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - EOProduct
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/EOProduct'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOProduct/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EOProduct:123
+                    type: EOProduct
+                    cloudCoverage: 19.125499
+                    hostedOn: urn:ngsi-ld:EODataHub:123
+                    ingestionDate: '2021-01-18T18:29:16.884Z'
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 24.7578584453215
+                          - 42.3024516155518
+                        - - 24.8181237036864
+                          - 43.2890817991595
+                        - - 23.4662891411315
+                          - 43.3262569717781
+                        - - 23.4272955487519
+                          - 42.3383721018908
+                        - - 24.7578584453215
+                          - 42.3024516155518
+                    observedBy: urn:ngsi-ld:EOInstrument:154
+                    orbitDirection: Descending
+                    orbitNumber: 93
+                    processingLevel: Level-2A
+                    productFormat: SAFE
+                    productID: S2A_MSIL2A_20210118T092321_N0214_R093_T34TGN_20210118T120704
+                    productType: S2MSI2A
+                    productURL: https://scihub.copernicus.eu/dhus/odata/v1/Products('698c2089-704f-4d4f-aa2f-977902e2d35e')/$value
+                    sensingDate: '2021-01-18T09:23:21.024Z'
+                    sensingStartedAt: '2021-01-18T09:23:21.024Z'
+                    sensingStoppedAt: '2021-01-18T09:23:21.024Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOProduct/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EOProduct:123
+                    type: EOProduct
+                    cloudCoverage:
+                      type: Property
+                      value: 19.125499
+                      unitCode: P1
+                    ingestionDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-01-18T18:29:16.884Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 25.4464
+                            - 41.887688
+                          - - 25.855984
+                            - 43.386223
+                          - - 22.690121
+                            - 43.786907
+                          - - 22.356091
+                            - 42.288685
+                          - - 25.4464
+                            - 41.887688
+                    orbitDirection:
+                      type: Property
+                      value: Descending
+                    orbitNumber:
+                      type: Property
+                      value: 93
+                    processingLevel:
+                      type: Property
+                      value: L1
+                    productFormat:
+                      type: Property
+                      value: SAFE
+                    productID:
+                      type: Property
+                      value: S1B_IW_GRDH_1SDV_20210201T042950_20210201T043015_025408_0306B8_AE29
+                    productType:
+                      type: Property
+                      value: GRD
+                    productURL:
+                      type: Property
+                      value: https://scihub.copernicus.eu/dhus/odata/v1/Products('561d85c3-5627-4f78-84f7-05d0a0c8db9c')/$value
+                    sensingDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-01-18T09:23:21.024Z'
+                    sensingStartedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-01-18T09:23:21.024Z'
+                    sensingStoppedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-01-18T09:23:21.024Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+components:
+  schemas:
+    EOProduct:
+      $ref: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOProduct/model.yaml#/EOProduct
