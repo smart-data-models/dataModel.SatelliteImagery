@@ -1,52 +1,203 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    EOSatelliteImagery: 
-      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatelliteImagery/model.yaml#/EOSatelliteImagery"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatelliteImagery/swagger.yaml
 info:
-  description:  |
-    This schema defines a unified entity within the SatelliteImagery domain, consolidating attributes from all existing entities related to satellite imagery, designed to offer a holistic view in the EO proccess
   title: EOSatelliteImagery
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - EOSatelliteImagery
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatelliteImagery/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatelliteImagery/examples/example-normalized.jsonld"
+  description: This schema defines a unified entity within the SatelliteImagery domain, consolidating attributes from all existing entities related to satellite imagery, designed to offer a holistic view in the EO proccess
+  version: 0.0.1
+externalDocs:
+  description: EOSatelliteImagery data model
+  url: https://github.com/smart-data-models/dataModel.SatelliteImagery/tree/master/EOSatelliteImagery
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEOSatelliteImageryEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - EOSatelliteImagery
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/EOSatelliteImagery'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatelliteImagery/examples/example.jsonld'
+                  value:
+                  - productID: S2A_MSIL1C_20240427T082601_N0510_R021_T36SVD_20240427T103126
+                    productURL: https://catalogue.dataspace.copernicus.eu/odata/v1/Products(88f6e3c8-ae72-41dd-b5b9-014c3baa9634)/$value
+                    type: EOSatelliteImagery
+                    productBbox:
+                      type: Polygon
+                      coordinates:
+                      - - - 31.90052
+                          - 35.238084
+                        - - 31.91356
+                          - 34.248107
+                        - - 33.106002
+                          - 34.252876
+                        - - 33.107275
+                          - 35.24303
+                        - - 31.90052
+                          - 35.238084
+                    sensingDate: 20240427T082601
+                    productFormat: SAFE
+                    localServerPath: algaemap-chl_wbl_kouris_20240427T082601.tif
+                    storageFormat: GeoTIFF
+                    operationalMode: MSI
+                    productType: S2MSI1C
+                    orbitNumber: 21
+                    platformName: S2A
+                    processedBbox:
+                      type: Polygon
+                      coordinates:
+                      - - - 32.904684
+                          - 34.77082
+                        - - 32.904684
+                          - 34.726095
+                        - - 32.939337
+                          - 34.726095
+                        - - 32.939337
+                          - 34.77082
+                        - - 32.904684
+                          - 34.77082
+                    resultDescription: Analysis results from processed satellite imagery.
+                    analytics:
+                    - name: accuracy
+                      value: 10%
+                    id: KOURIS_ALGAE
+                    areaServed: kouris
+                    provider: CERTH
+                    analysisType: chl-monitoring
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatelliteImagery/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EOGeoDataLayer:1234
+                    type: EOSatelliteImagery
+                    dataProvider:
+                      type: Property
+                      value: CERTH
+                    contentInformation:
+                      type: Property
+                      value:
+                      - layer_name: band1
+                        layer_categorization: numerical
+                        values_explanation:
+                        - '100: exceptional algae bloom'
+                        - '10: algae bloom'
+                    description:
+                      type: Property
+                      value: Unified data from EO Satellite Imagery analysis for algae
+                    localServerPath:
+                      type: Property
+                      value: algaemap-chl_wbl_kouris_20240427T082601.tif
+                    areaServed:
+                      type: Property
+                      value: kouris
+                    productBbox:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 31.90052
+                            - 35.238084
+                          - - 31.91356
+                            - 34.248107
+                          - - 33.106002
+                            - 34.252876
+                          - - 33.107275
+                            - 35.24303
+                          - - 31.90052
+                            - 35.238084
+                    processedBbox:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 32.904684
+                            - 34.77082
+                          - - 32.904684
+                            - 34.726095
+                          - - 32.939337
+                            - 34.726095
+                          - - 32.939337
+                            - 34.77082
+                          - - 32.904684
+                            - 34.77082
+                    storageFormat:
+                      type: Property
+                      value: GeoTIFF
+                    productFormat:
+                      type: Property
+                      value: SAFE
+                    productType:
+                      type: Property
+                      value: S2MSI1C
+                    operationalMode:
+                      type: Property
+                      value: MSI
+                    productID:
+                      type: Property
+                      value: S2A_MSIL1C_20240427T082601_N0510_R021_T36SVD_20240427T103126
+                    productURL:
+                      type: Property
+                      value: https://catalogue.dataspace.copernicus.eu/odata/v1/Products(88f6e3c8-ae72-41dd-b5b9-014c3baa9634)/$value
+                    sensingDate:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2024-04-27T08:26:01Z'
+                    orbitNumber:
+                      type: Property
+                      value: 21
+                    platformName:
+                      type: Property
+                      value: S2A
+                    analysisType:
+                      type: Property
+                      value: chl-monitoring
+                    provider:
+                      type: Property
+                      value: CERTH
+                    resultDescription:
+                      type: Property
+                      value: description of the results
+                    analytics:
+                      type: Property
+                      value:
+                      - name: accuracy
+                        value: 10%
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+components:
+  schemas:
+    EOSatelliteImagery:
+      $ref: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatelliteImagery/model.yaml#/EOSatelliteImagery

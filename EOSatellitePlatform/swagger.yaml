@@ -1,52 +1,79 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    EOSatellitePlatform: 
-      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatellitePlatform/model.yaml#/EOSatellitePlatform"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatellitePlatform/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic EOSatellitePlatform made for the Satellite Imagerry domain. This entity is primarily associated with the Satellite platforms related to Earth Observation Analysis applications.
   title: EOSatellitePlatform
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - EOSatellitePlatform
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatellitePlatform/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatellitePlatform/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic EOSatellitePlatform made for the Satellite Imagerry domain. This entity is primarily associated with the Satellite platforms related to Earth Observation Analysis applications.
+  version: 0.0.1
+externalDocs:
+  description: EOSatellitePlatform data model
+  url: https://github.com/smart-data-models/dataModel.SatelliteImagery/tree/master/EOSatellitePlatform
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEOSatellitePlatformEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - EOSatellitePlatform
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/EOSatellitePlatform'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatellitePlatform/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EOSatellitePlatform:154
+                    type: EOSatellitePlatform
+                    platformID: A
+                    platformNSSDCA: 2015-028A
+                    platformName: Sentinel-2
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatellitePlatform/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EOSatellitePlatform:154
+                    type: EOSatellitePlatform
+                    platformID:
+                      type: Property
+                      value: B
+                    platformNSSDCA:
+                      type: Property
+                      value: 2016-025A
+                    platformName:
+                      type: Property
+                      value: Sentinel-1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SatelliteImagery/master/context.jsonld
+components:
+  schemas:
+    EOSatellitePlatform:
+      $ref: https://smart-data-models.github.io/dataModel.SatelliteImagery/EOSatellitePlatform/model.yaml#/EOSatellitePlatform
